@@ -50,6 +50,26 @@ namespace Library
                         Pause();
                         break;
 
+                    case "6":
+                        if (demoCount == 0)
+                        {
+                            Console.WriteLine("Масив порожній — статистики немає.");
+                        }
+                        else
+                        {
+                            double sum;
+                            double average;
+                            double max;
+                            int maxIndex;
+                            Statistics(demoValues, demoCount, out sum, out average);
+                            FindMax(demoValues, demoCount, out max, out maxIndex);
+                            Console.WriteLine($"Сума: {sum:F2}");
+                            Console.WriteLine($"Середнє: {average:F2}");
+                            Console.WriteLine($"Найбільше: {max:F2} (№{maxIndex + 1})");
+                        }
+                        Pause();
+                        break;
+
                     case "0":
                         running = false;
                         Console.WriteLine("До побачення.");
@@ -73,6 +93,7 @@ namespace Library
             Console.WriteLine("3 — зведена таблиця за жанрами");
             Console.WriteLine("4 — додати число в демо-масив");
             Console.WriteLine("5 — показати демо-масив");
+            Console.WriteLine("6 — статистика демо-масиву");
             Console.WriteLine("0 — вихід");
             Console.Write("Ваш вибір: ");
         }
@@ -236,6 +257,40 @@ namespace Library
             {
                 Console.WriteLine($"{i + 1,4}{values[i],14:F2}");
             }
+        }
+
+        static void FindMax(double[] values, int count, out double max, out int index)
+        {
+            if (count <= 0)
+            {
+                max = 0;
+                index = -1;
+                return;
+            }
+
+            max = values[0];
+            index = 0;
+
+            for (int i = 1; i < count; i++)
+            {
+                if (values[i] > max)
+                {
+                    max = values[i];
+                    index = i;
+                }
+            }
+        }
+
+        static void Statistics(double[] values, int count, out double sum, out double average)
+        {
+            sum = 0;
+
+            for (int i = 0; i < count; i++)
+            {
+                sum += values[i];
+            }
+
+            average = count > 0 ? sum / count : 0;
         }
 
         static int ReadInt(string prompt, int min, int max)
