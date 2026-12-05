@@ -34,6 +34,13 @@ namespace Library
             {
                 ShowMenu();
                 string choice = Console.ReadLine();
+
+                // Якщо ввід завершився (перенаправлене введення), виходимо з меню.
+                if (choice == null)
+                {
+                    break;
+                }
+
                 Console.WriteLine();
 
                 switch (choice)
