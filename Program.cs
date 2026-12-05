@@ -99,6 +99,11 @@ namespace Library
             double to = ReadNumber("Кінець (сторінок): ", from, 5000);
             double step = ReadNumber("Крок: ", 0.1, 1000);
 
+            PrintCostTable(from, to, step);
+        }
+
+        static void PrintCostTable(double from, double to, double step)
+        {
             if (step <= 0 || from > to)
             {
                 Console.WriteLine("Некоректні межі або крок.");
@@ -111,14 +116,14 @@ namespace Library
 
             for (double x = from; x <= to + 1e-9; x += step)
             {
-                double cost = CalculatePrintCost(x);
+                double cost = CalculatePrintCost(x, 0.35, 45);
                 Console.WriteLine($"{x,10:F1}{cost,16:F2}");
             }
         }
 
-        static double CalculatePrintCost(double pages)
+        static double CalculatePrintCost(double pages, double pricePerPage, double binding)
         {
-            double cost = 45 + pages * 0.35;
+            double cost = binding + pages * pricePerPage;
             if (pages >= 300)
             {
                 cost *= 0.95;
