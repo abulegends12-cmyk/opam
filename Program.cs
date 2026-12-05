@@ -15,6 +15,21 @@ namespace Library
             double[] demoValues = new double[100];
             int demoCount = 0;
 
+            // Паралельні масиви для сутності «книга» (лабораторна 10).
+            const int Capacity = 100;
+
+            int[] bookIds = new int[Capacity];
+            string[] bookTitles = new string[Capacity];
+            string[] bookAuthors = new string[Capacity];
+            int[] bookYears = new int[Capacity];
+            int[] bookGenres = new int[Capacity];
+            int[] bookPages = new int[Capacity];
+            double[] bookPrices = new double[Capacity];
+            bool[] bookAvailable = new bool[Capacity];
+
+            int bookCount = 0;
+            int nextBookId = 1;
+
             while (running)
             {
                 ShowMenu();
