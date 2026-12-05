@@ -39,33 +39,48 @@ namespace Library
                 switch (choice)
                 {
                     case "1":
-                        ShowAbout();
+                        PrintBooks(bookIds, bookTitles, bookAuthors, bookYears, bookGenres, bookPages, bookPrices, bookAvailable, bookCount);
                         Pause();
                         break;
 
                     case "2":
-                        ShowCostTable();
+                        AddBook(bookIds, bookTitles, bookAuthors, bookYears, bookGenres, bookPages, bookPrices, bookAvailable, ref bookCount, ref nextBookId, Capacity);
                         Pause();
                         break;
 
                     case "3":
-                        ShowGenreMatrix();
+                        SeedBooks(bookIds, bookTitles, bookAuthors, bookYears, bookGenres, bookPages, bookPrices, bookAvailable, ref bookCount, ref nextBookId, Capacity);
                         Pause();
                         break;
 
                     case "4":
+                        ShowAbout();
+                        Pause();
+                        break;
+
+                    case "5":
+                        ShowCostTable();
+                        Pause();
+                        break;
+
+                    case "6":
+                        ShowGenreMatrix();
+                        Pause();
+                        break;
+
+                    case "7":
                         double newValue = ReadDouble("Значення: ", -1000000, 1000000);
                         AddValue(demoValues, ref demoCount, newValue, demoValues.Length);
                         PrintValues(demoValues, demoCount);
                         Pause();
                         break;
 
-                    case "5":
+                    case "8":
                         PrintValues(demoValues, demoCount);
                         Pause();
                         break;
 
-                    case "6":
+                    case "9":
                         if (demoCount == 0)
                         {
                             Console.WriteLine("Масив порожній — статистики немає.");
@@ -85,7 +100,7 @@ namespace Library
                         Pause();
                         break;
 
-                    case "7":
+                    case "10":
                         if (demoCount == 0)
                         {
                             Console.WriteLine("Масив порожній — нічого видаляти.");
@@ -99,7 +114,7 @@ namespace Library
                         Pause();
                         break;
 
-                    case "8":
+                    case "11":
                         DemonstrateValueAndReference();
                         Pause();
                         break;
@@ -122,14 +137,17 @@ namespace Library
             Console.WriteLine("=== Бібліотека ===");
             Console.WriteLine("Користувач: student");
             Console.WriteLine();
-            Console.WriteLine("1 — довідка про тему");
-            Console.WriteLine("2 — таблиця вартості друку");
-            Console.WriteLine("3 — зведена таблиця за жанрами");
-            Console.WriteLine("4 — додати число в демо-масив");
-            Console.WriteLine("5 — показати демо-масив");
-            Console.WriteLine("6 — статистика демо-масиву");
-            Console.WriteLine("7 — видалити число з демо-масиву");
-            Console.WriteLine("8 — демонстрація ref і масиву");
+            Console.WriteLine("1 — показати всі записи");
+            Console.WriteLine("2 — додати запис");
+            Console.WriteLine("3 — заповнити демонстраційними записами");
+            Console.WriteLine("4 — довідка про тему");
+            Console.WriteLine("5 — таблиця вартості друку");
+            Console.WriteLine("6 — зведена таблиця за жанрами");
+            Console.WriteLine("7 — додати число в демо-масив");
+            Console.WriteLine("8 — показати демо-масив");
+            Console.WriteLine("9 — статистика демо-масиву");
+            Console.WriteLine("10 — видалити число з демо-масиву");
+            Console.WriteLine("11 — демонстрація ref і масиву");
             Console.WriteLine("0 — вихід");
             Console.Write("Ваш вибір: ");
         }
@@ -369,6 +387,165 @@ namespace Library
             ChangeArray(array);
             Console.WriteLine($"Після виклику: number = {number}, array[0] = {array[0]}");
             Console.WriteLine("int передано копією, а масив — посиланням на ті самі дані.");
+        }
+
+        static string ReadText(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+
+                if (input != null && input.Trim().Length > 0)
+                {
+                    return input.Trim();
+                }
+
+                Console.WriteLine("Поле не може бути порожнім.");
+            }
+        }
+
+        static bool ReadBool(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+                string answer = input == null ? string.Empty : input.Trim().ToLowerInvariant();
+
+                if (answer == "так" || answer == "т" || answer == "1" || answer == "yes")
+                {
+                    return true;
+                }
+
+                if (answer == "ні" || answer == "н" || answer == "0" || answer == "no")
+                {
+                    return false;
+                }
+
+                Console.WriteLine("Відповідайте «так» або «ні».");
+            }
+        }
+
+        static void PutBook(
+            int[] ids, string[] titles, string[] authors, int[] years,
+            int[] genres, int[] pages, double[] prices, bool[] available,
+            ref int count, ref int nextId,
+            string title, string author, int year, int genre, int pageCount,
+            double price, bool isAvailable)
+        {
+            ids[count] = nextId;
+            titles[count] = title;
+            authors[count] = author;
+            years[count] = year;
+            genres[count] = genre;
+            pages[count] = pageCount;
+            prices[count] = price;
+            available[count] = isAvailable;
+
+            count++;
+            nextId++;
+        }
+
+        static void AddBook(
+            int[] ids, string[] titles, string[] authors, int[] years,
+            int[] genres, int[] pages, double[] prices, bool[] available,
+            ref int count, ref int nextId, int capacity)
+        {
+            if (count >= capacity)
+            {
+                Console.WriteLine("Сховище заповнене — видаліть щось зайве.");
+                return;
+            }
+
+            string title = ReadText("Назва: ");
+            string author = ReadText("Автор: ");
+            int year = ReadInt("Рік видання (1800–2026): ", 1800, 2026);
+            int genre = ReadInt("Код жанру (1–6): ", 1, 6);
+            int pageCount = ReadInt("Кількість сторінок (1–5000): ", 1, 5000);
+            double price = ReadDouble("Ціна (0–10000): ", 0, 10000);
+            bool isAvailable = ReadBool("Доступна (так/ні): ");
+
+            PutBook(ids, titles, authors, years, genres, pages, prices, available,
+                ref count, ref nextId, title, author, year, genre, pageCount, price, isAvailable);
+
+            Console.WriteLine($"Додано книжку №{ids[count - 1]}.");
+        }
+
+        static void PrintBooks(
+            int[] ids, string[] titles, string[] authors, int[] years,
+            int[] genres, int[] pages, double[] prices, bool[] available, int count)
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Записів поки немає.");
+                return;
+            }
+
+            Console.WriteLine($"{"№",4}  {"Назва",-28} {"Автор",-22} {"Рік",5} {"Жанр",5} {"Стор.",5} {"Ціна",10}  {"Доступна",8}");
+            Console.WriteLine(new string('-', 96));
+
+            for (int i = 0; i < count; i++)
+            {
+                string mark = available[i] ? "так" : "ні";
+                Console.WriteLine($"{ids[i],4}  {titles[i],-28} {authors[i],-22} {years[i],5} {genres[i],5} {pages[i],5} {prices[i],10:F2}  {mark,8}");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"Записів: {count}.");
+            Console.WriteLine($"Загальна вартість фонду: {TotalFundValue(prices, count):F2} грн.");
+            Console.WriteLine($"Середня ціна книжки: {AveragePrice(prices, count):F2} грн.");
+        }
+
+        static double TotalFundValue(double[] prices, int count)
+        {
+            double total = 0;
+
+            for (int i = 0; i < count; i++)
+            {
+                total += prices[i];
+            }
+
+            return total;
+        }
+
+        static double AveragePrice(double[] prices, int count)
+        {
+            if (count == 0)
+            {
+                return 0;
+            }
+
+            return TotalFundValue(prices, count) / count;
+        }
+
+        static void SeedBooks(
+            int[] ids, string[] titles, string[] authors, int[] years,
+            int[] genres, int[] pages, double[] prices, bool[] available,
+            ref int count, ref int nextId, int capacity)
+        {
+            const int seedSize = 6;
+
+            if (count + seedSize > capacity)
+            {
+                Console.WriteLine("Недостатньо місця для демонстраційних записів.");
+                return;
+            }
+
+            PutBook(ids, titles, authors, years, genres, pages, prices, available,
+                ref count, ref nextId, "Тигролови", "Іван Багряний", 1944, 1, 320, 210.50, true);
+            PutBook(ids, titles, authors, years, genres, pages, prices, available,
+                ref count, ref nextId, "Місто", "Валер'ян Підмогильний", 1928, 1, 280, 185.00, false);
+            PutBook(ids, titles, authors, years, genres, pages, prices, available,
+                ref count, ref nextId, "Лісова пісня", "Леся Українка", 1911, 5, 160, 140.00, true);
+            PutBook(ids, titles, authors, years, genres, pages, prices, available,
+                ref count, ref nextId, "Дюна", "Френк Герберт", 1965, 3, 640, 390.00, true);
+            PutBook(ids, titles, authors, years, genres, pages, prices, available,
+                ref count, ref nextId, "Собака Баскервілів", "Артур Конан Дойл", 1902, 2, 256, 175.50, false);
+            PutBook(ids, titles, authors, years, genres, pages, prices, available,
+                ref count, ref nextId, "Кобзар", "Тарас Шевченко", 1840, 5, 400, 260.00, true);
+
+            Console.WriteLine($"Додано {seedSize} демонстраційних записів.");
         }
 
         static int ReadInt(string prompt, int min, int max)
