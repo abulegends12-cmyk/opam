@@ -11,6 +11,10 @@ namespace Library
             Console.OutputEncoding = Encoding.UTF8;
             bool running = true;
 
+            // Демонстраційний масив для лабораторної 9.
+            double[] demoValues = new double[100];
+            int demoCount = 0;
+
             while (running)
             {
                 ShowMenu();
@@ -31,6 +35,18 @@ namespace Library
 
                     case "3":
                         ShowGenreMatrix();
+                        Pause();
+                        break;
+
+                    case "4":
+                        double newValue = ReadDouble("Значення: ", -1000000, 1000000);
+                        AddValue(demoValues, ref demoCount, newValue, demoValues.Length);
+                        PrintValues(demoValues, demoCount);
+                        Pause();
+                        break;
+
+                    case "5":
+                        PrintValues(demoValues, demoCount);
                         Pause();
                         break;
 
@@ -55,6 +71,8 @@ namespace Library
             Console.WriteLine("1 — довідка про тему");
             Console.WriteLine("2 — таблиця вартості друку");
             Console.WriteLine("3 — зведена таблиця за жанрами");
+            Console.WriteLine("4 — додати число в демо-масив");
+            Console.WriteLine("5 — показати демо-масив");
             Console.WriteLine("0 — вихід");
             Console.Write("Ваш вибір: ");
         }
@@ -189,6 +207,35 @@ namespace Library
                 Console.Write($"{columnTotals[col],8}");
             }
             Console.WriteLine($"{grandTotal,9}");
+        }
+
+        static void AddValue(double[] values, ref int count, double newValue, int capacity)
+        {
+            if (count >= capacity)
+            {
+                Console.WriteLine("Місця більше немає.");
+                return;
+            }
+
+            values[count] = newValue;
+            count++;
+        }
+
+        static void PrintValues(double[] values, int count)
+        {
+            if (count == 0)
+            {
+                Console.WriteLine("Масив порожній.");
+                return;
+            }
+
+            Console.WriteLine($"{"№",4}{"Значення",14}");
+            Console.WriteLine(new string('-', 18));
+
+            for (int i = 0; i < count; i++)
+            {
+                Console.WriteLine($"{i + 1,4}{values[i],14:F2}");
+            }
         }
 
         static int ReadInt(string prompt, int min, int max)
