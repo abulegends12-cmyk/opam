@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Text;
 
 namespace Library
@@ -95,9 +96,9 @@ namespace Library
 
         static void ShowCostTable()
         {
-            double from = ReadNumber("Початок (сторінок): ", 1, 5000);
-            double to = ReadNumber("Кінець (сторінок): ", from, 5000);
-            double step = ReadNumber("Крок: ", 0.1, 1000);
+            double from = ReadDouble("Початок (сторінок): ", 1, 5000);
+            double to = ReadDouble("Кінець (сторінок): ", from, 5000);
+            double step = ReadDouble("Крок: ", 0.1, 1000);
 
             PrintCostTable(from, to, step);
         }
@@ -133,25 +134,17 @@ namespace Library
 
         static void ShowGenreMatrix()
         {
-            int rows = ReadDimension("Кількість жанрів (1–6, 0 — скасувати): ", 0, 6);
+            int rows = ReadInt("Кількість жанрів (0 — скасувати): ", 0, 6);
             if (rows == 0)
             {
                 Console.WriteLine("Побудову скасовано.");
                 return;
             }
-            if (rows < 0)
-            {
-                return;
-            }
 
-            int cols = ReadDimension("Кількість десятиліть (1–10, 0 — скасувати): ", 0, 10);
+            int cols = ReadInt("Кількість десятиліть (0 — скасувати): ", 0, 10);
             if (cols == 0)
             {
                 Console.WriteLine("Побудову скасовано.");
-                return;
-            }
-            if (cols < 0)
-            {
                 return;
             }
 
@@ -198,22 +191,24 @@ namespace Library
             Console.WriteLine($"{grandTotal,9}");
         }
 
-        static int ReadDimension(string prompt, int min, int max)
+        static int ReadInt(string prompt, int min, int max)
         {
-            Console.Write(prompt);
-            string input = Console.ReadLine();
-            int value;
-
-            if (int.TryParse(input, out value) && value >= min && value <= max)
+            while (true)
             {
-                return value;
-            }
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+                int value;
 
-            Console.WriteLine($"Потрібне ціле число від {min} до {max}.");
-            return -1;
+                if (int.TryParse(input, out value) && value >= min && value <= max)
+                {
+                    return value;
+                }
+
+                Console.WriteLine($"Потрібне ціле число від {min} до {max}.");
+            }
         }
 
-        static double ReadNumber(string prompt, double min, double max)
+        static double ReadDouble(string prompt, double min, double max)
         {
             while (true)
             {
@@ -221,7 +216,9 @@ namespace Library
                 string input = Console.ReadLine();
                 double value;
 
-                if (double.TryParse(input, out value) && value >= min && value <= max)
+                string normalized = input == null ? string.Empty : input.Trim().Replace(',', '.');
+                if (double.TryParse(normalized, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
+                    && value >= min && value <= max)
                 {
                     return value;
                 }
