@@ -12,15 +12,7 @@ namespace Library
 
             while (running)
             {
-                Console.WriteLine("=== Бібліотека ===");
-                Console.WriteLine("Користувач: student");
-                Console.WriteLine();
-                Console.WriteLine("1 — довідка про тему");
-                Console.WriteLine("2 — таблиця вартості друку");
-                Console.WriteLine("3 — зведена таблиця за жанрами");
-                Console.WriteLine("0 — вихід");
-                Console.Write("Ваш вибір: ");
-
+                ShowMenu();
                 string choice = Console.ReadLine();
                 Console.WriteLine();
 
@@ -52,6 +44,18 @@ namespace Library
                         break;
                 }
             }
+        }
+
+        static void ShowMenu()
+        {
+            Console.WriteLine("=== Бібліотека ===");
+            Console.WriteLine("Користувач: student");
+            Console.WriteLine();
+            Console.WriteLine("1 — довідка про тему");
+            Console.WriteLine("2 — таблиця вартості друку");
+            Console.WriteLine("3 — зведена таблиця за жанрами");
+            Console.WriteLine("0 — вихід");
+            Console.Write("Ваш вибір: ");
         }
 
         static void Pause()
