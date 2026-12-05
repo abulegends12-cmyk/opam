@@ -124,12 +124,36 @@ namespace Library
 
         static void ShowGenreMatrix()
         {
-            PrintGenreMatrix(6, 5);
+            int rows = ReadDimension("Кількість жанрів (1–6, 0 — скасувати): ", 0, 6);
+            if (rows == 0)
+            {
+                Console.WriteLine("Побудову скасовано.");
+                return;
+            }
+            if (rows < 0)
+            {
+                return;
+            }
+
+            int cols = ReadDimension("Кількість десятиліть (1–10, 0 — скасувати): ", 0, 10);
+            if (cols == 0)
+            {
+                Console.WriteLine("Побудову скасовано.");
+                return;
+            }
+            if (cols < 0)
+            {
+                return;
+            }
+
+            PrintGenreMatrix(rows, cols);
         }
 
         static void PrintGenreMatrix(int rows, int cols)
         {
             string[] genreNames = { "роман", "детектив", "фантастика", "наукова", "поезія", "дитяча" };
+            int[] columnTotals = new int[cols];
+            int grandTotal = 0;
 
             Console.Write($"{"Жанр",-14}");
             for (int col = 1; col <= cols; col++)
@@ -149,10 +173,35 @@ namespace Library
                     int value = (row * 7 + col * 5 + 3) % 10;
                     Console.Write($"{value,8}");
                     rowTotal += value;
+                    columnTotals[col - 1] += value;
+                    grandTotal += value;
                 }
 
                 Console.WriteLine($"{rowTotal,9}");
             }
+
+            Console.WriteLine(new string('-', 14 + cols * 8 + 9));
+            Console.Write($"{"Разом",-14}");
+            for (int col = 0; col < cols; col++)
+            {
+                Console.Write($"{columnTotals[col],8}");
+            }
+            Console.WriteLine($"{grandTotal,9}");
+        }
+
+        static int ReadDimension(string prompt, int min, int max)
+        {
+            Console.Write(prompt);
+            string input = Console.ReadLine();
+            int value;
+
+            if (int.TryParse(input, out value) && value >= min && value <= max)
+            {
+                return value;
+            }
+
+            Console.WriteLine($"Потрібне ціле число від {min} до {max}.");
+            return -1;
         }
 
         static double ReadNumber(string prompt, double min, double max)
