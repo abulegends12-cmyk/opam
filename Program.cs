@@ -70,6 +70,25 @@ namespace Library
                         Pause();
                         break;
 
+                    case "7":
+                        if (demoCount == 0)
+                        {
+                            Console.WriteLine("Масив порожній — нічого видаляти.");
+                        }
+                        else
+                        {
+                            int index = ReadInt($"Номер елемента (1–{demoCount}): ", 1, demoCount);
+                            RemoveAt(demoValues, ref demoCount, index - 1);
+                            PrintValues(demoValues, demoCount);
+                        }
+                        Pause();
+                        break;
+
+                    case "8":
+                        DemonstrateValueAndReference();
+                        Pause();
+                        break;
+
                     case "0":
                         running = false;
                         Console.WriteLine("До побачення.");
@@ -94,6 +113,8 @@ namespace Library
             Console.WriteLine("4 — додати число в демо-масив");
             Console.WriteLine("5 — показати демо-масив");
             Console.WriteLine("6 — статистика демо-масиву");
+            Console.WriteLine("7 — видалити число з демо-масиву");
+            Console.WriteLine("8 — демонстрація ref і масиву");
             Console.WriteLine("0 — вихід");
             Console.Write("Ваш вибір: ");
         }
@@ -291,6 +312,48 @@ namespace Library
             }
 
             average = count > 0 ? sum / count : 0;
+        }
+
+        static void RemoveAt(double[] values, ref int count, int index)
+        {
+            if (index < 0 || index >= count)
+            {
+                Console.WriteLine("Неправильний номер — масив не змінено.");
+                return;
+            }
+
+            for (int i = index; i < count - 1; i++)
+            {
+                values[i] = values[i + 1];
+            }
+
+            count--;
+            Console.WriteLine($"Видалено елемент №{index + 1}.");
+        }
+
+        static void TryChangeInt(int value)
+        {
+            value = 999;
+        }
+
+        static void ChangeArray(int[] values)
+        {
+            if (values.Length > 0)
+            {
+                values[0] = 999;
+            }
+        }
+
+        static void DemonstrateValueAndReference()
+        {
+            int number = 5;
+            int[] array = { 5, 6, 7 };
+
+            Console.WriteLine($"До виклику: number = {number}, array[0] = {array[0]}");
+            TryChangeInt(number);
+            ChangeArray(array);
+            Console.WriteLine($"Після виклику: number = {number}, array[0] = {array[0]}");
+            Console.WriteLine("int передано копією, а масив — посиланням на ті самі дані.");
         }
 
         static int ReadInt(string prompt, int min, int max)
